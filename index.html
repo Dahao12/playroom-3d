@@ -3,417 +3,410 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Forgotten Playroom 3D</title>
+    <title>🎮 PlayHub - Tu Mundo de Juegos</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #000;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
             font-family: 'Segoe UI', Arial, sans-serif;
-            overflow: hidden;
             color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* MENU PRINCIPAL */
-        #mainMenu {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(180deg, #0a0008 0%, #1a0a15 50%, #0a0008 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
+        /* HUB PRINCIPAL */
+        #hub {
+            min-height: 100vh;
+            padding: 20px;
         }
-        #mainMenu.hidden { display: none; }
+        #hub.hidden { display: none; }
 
-        .title {
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
             font-size: clamp(2rem, 8vw, 4rem);
-            color: #ff2244;
-            text-shadow: 0 0 30px #ff0022, 0 0 60px #ff0022;
-            text-align: center;
-            margin-bottom: 10px;
-            animation: pulse 2s infinite;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease infinite;
+            background-size: 400% 400%;
         }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 1rem;
-            margin-bottom: 40px;
-            text-align: center;
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
-        /* SKIN SELECTOR */
-        #skinSelector {
-            background: rgba(0,0,0,0.8);
-            border: 2px solid #ff2244;
+        .tagline {
+            color: #888;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* PLAYER CARD */
+        .player-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #333;
             border-radius: 15px;
             padding: 20px;
-            margin-bottom: 30px;
-            max-width: 90vw;
-            width: 500px;
+            margin: 20px auto;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
-        .skin-title {
-            color: #ff2244;
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #48dbfb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .player-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .player-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* CATEGORÍAS */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #444;
+            border-radius: 25px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-color: #667eea;
+        }
+
+        /* GRID DE JUEGOS */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid #333;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: #48dbfb;
+            box-shadow: 0 20px 40px rgba(72, 219, 251, 0.2);
+        }
+
+        .game-thumb {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .game-card.horror .game-thumb { background: linear-gradient(135deg, #2d1b3d, #1a0a1a); }
+        .game-card.adventure .game-thumb { background: linear-gradient(135deg, #1e5f3f, #0d3320); }
+        .game-card.racing .game-thumb { background: linear-gradient(135deg, #1a3a5c, #0d1f33); }
+        .game-card.tycoon .game-thumb { background: linear-gradient(135deg, #5f4a1e, #332a0d); }
+        .game-card.survival .game-thumb { background: linear-gradient(135deg, #5f1e1e, #330d0d); }
+        .game-card.puzzle .game-thumb { background: linear-gradient(135deg, #3a1e5f, #1f0d33); }
+
+        .game-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .game-badge.new { background: #48dbfb; color: #000; }
+        .game-badge.popular { background: #feca57; color: #000; }
+        .game-badge.hot { background: #ff6b6b; }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
             font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .game-desc {
+            color: #888;
+            font-size: 0.85rem;
             margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .players-online {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            color: #48dbfb;
+        }
+
+        .players-online::before {
+            content: '●';
+            color: #48dbfb;
+            animation: pulse 1s infinite;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* CONTENEDOR DE JUEGOS */
+        #gameContainer {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+        }
+        #gameContainer.active { display: block; }
+
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #48dbfb;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            display: none;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: #48dbfb;
+            color: #000;
+        }
+        .back-btn.active { display: flex; align-items: center; gap: 10px; }
+
+        /* GAME HUD */
+        .game-hud {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            z-index: 1001;
+            display: none;
+        }
+        .game-hud.active { display: block; }
+
+        .hud-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+        }
+
+        /* SKIN SELECTOR MODAL */
+        #skinModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        #skinModal.active { display: flex; }
+
+        .modal-content {
+            background: #1a1a2e;
+            border: 2px solid #48dbfb;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
             text-align: center;
         }
 
-        .skins-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #48dbfb;
         }
 
-        .skin-option {
+        .skins-grid-modal {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .skin-option-modal {
             aspect-ratio: 1;
-            background: rgba(255,34,68,0.1);
+            background: rgba(255,255,255,0.1);
             border: 2px solid #333;
-            border-radius: 10px;
+            border-radius: 15px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 10px;
             transition: all 0.3s;
-            padding: 5px;
         }
 
-        .skin-option:hover {
-            border-color: #ff2244;
+        .skin-option-modal:hover {
+            border-color: #48dbfb;
             transform: scale(1.05);
         }
 
-        .skin-option.selected {
-            border-color: #00ff66;
-            background: rgba(0,255,102,0.2);
-            box-shadow: 0 0 20px rgba(0,255,102,0.3);
+        .skin-option-modal.selected {
+            border-color: #48dbfb;
+            background: rgba(72, 219, 251, 0.2);
         }
 
-        .skin-option.locked {
+        .skin-option-modal.locked {
             opacity: 0.4;
             cursor: not-allowed;
         }
 
-        .skin-preview {
-            width: 40px;
-            height: 50px;
-            border-radius: 5px;
+        .skin-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
         }
 
-        .skin-name {
-            font-size: 0.7rem;
-            margin-top: 5px;
+        .skin-name-modal {
+            font-size: 0.75rem;
             color: #888;
         }
 
-        .skin-option.selected .skin-name { color: #00ff66; }
+        .skin-option-modal.selected .skin-name-modal {
+            color: #48dbfb;
+        }
 
-        /* BOTONES */
-        .btn {
-            padding: 15px 50px;
-            margin: 10px;
-            background: linear-gradient(180deg, #2a1525, #1a0a15);
-            border: 2px solid #ff2244;
+        .btn-modal {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
             color: #fff;
             font-size: 1.1rem;
-            border-radius: 8px;
             cursor: pointer;
-            min-width: 200px;
-            transition: all 0.3s;
+            margin: 10px;
+            transition: transform 0.2s;
         }
 
-        .btn:hover {
-            background: #ff2244;
-            box-shadow: 0 0 20px rgba(255,34,68,0.5);
+        .btn-modal:hover {
+            transform: scale(1.05);
         }
 
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        /* STATS */
-        #stats {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 100;
-            pointer-events: none;
-        }
-
-        .stat-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(0,0,0,0.8);
-            padding: 8px 12px;
-            border-radius: 5px;
-        }
-
-        .stat-icon { font-size: 1.2rem; }
-        .stat-bar-bg {
-            width: 100px;
-            height: 8px;
-            background: #333;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .stat-bar-fill {
-            height: 100%;
-            transition: width 0.3s;
-        }
-
-        #healthFill { background: linear-gradient(90deg, #ff2244, #ff6688); }
-        #staminaFill { background: linear-gradient(90deg, #22aaff, #66ccff); }
-        #lightFill { background: linear-gradient(90deg, #ffaa22, #ffcc66); }
-
-        /* LEVEL INFO */
-        #levelInfo {
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.8);
-            padding: 10px 20px;
-            border-radius: 5px;
-            border: 2px solid #ff2244;
-            z-index: 100;
-        }
-
-        /* CROSSHAIR */
-        #crosshair {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 20px;
-            height: 20px;
-            z-index: 100;
-            pointer-events: none;
-            opacity: 0.7;
-        }
-
-        #crosshair::before, #crosshair::after {
-            content: '';
-            position: absolute;
-            background: #fff;
-        }
-
-        #crosshair::before {
-            width: 2px;
-            height: 20px;
-            left: 9px;
-        }
-
-        #crosshair::after {
-            width: 20px;
-            height: 2px;
-            top: 9px;
-        }
-
-        /* CHAPTER SCREEN */
-        #chapterScreen {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 500;
-        }
-
-        #chapterScreen.active { display: flex; }
-
-        #chapterScreen h1 {
-            color: #ff2244;
-            font-size: 3rem;
-            text-shadow: 0 0 30px #ff0022;
-            margin-bottom: 10px;
-        }
-
-        #chapterScreen h2 {
-            color: #888;
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-        }
-
-        .tap-hint {
-            color: #666;
-            font-size: 1rem;
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* GAME OVER */
-        #gameOver {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 600;
-        }
-
-        #gameOver.active { display: flex; }
-
-        #gameOver h1 {
-            color: #ff2244;
-            font-size: 3rem;
-            text-shadow: 0 0 30px #ff0022;
-        }
-
-        #gameOver p {
-            color: #888;
-            margin: 20px 0;
-        }
-
-        /* VICTORY */
-        #victory {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 600;
-        }
-
-        #victory.active { display: flex; }
-
-        #victory h1 {
-            color: #00ff66;
-            font-size: 3rem;
-            text-shadow: 0 0 30px #00ff66;
-        }
-
-        /* INVENTORY */
-        #inventory {
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 100;
-        }
-
-        .inv-slot {
-            width: 50px;
-            height: 50px;
-            background: rgba(0,0,0,0.8);
+        .btn-modal.secondary {
+            background: rgba(255,255,255,0.1);
             border: 2px solid #444;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
         }
 
-        .inv-slot.active {
-            border-color: #ff2244;
-            box-shadow: 0 0 15px rgba(255,34,68,0.5);
-        }
-
-        /* MOBILE CONTROLS */
-        #mobileControls {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            justify-content: space-between;
-            z-index: 100;
-        }
-
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            #mobileControls { display: flex; }
-            #crosshair { display: none; }
-        }
-
-        #joystick {
-            width: 120px;
-            height: 120px;
-            background: rgba(0,0,0,0.6);
-            border: 3px solid rgba(255,34,68,0.5);
-            border-radius: 50%;
-            position: relative;
-        }
-
-        #joystickKnob {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(180deg, #ff2244, #aa0022);
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .action-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid #ff2244;
-            background: rgba(255,34,68,0.2);
-            color: #fff;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .right-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: flex-end;
-        }
-
-        /* FLASHLIGHT EFFECT */
-        #vignette {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 50;
-            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,0.8) 100%);
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .player-card {
+                flex-direction: column;
+                text-align: center;
+            }
         }
 
         /* LOADING */
         #loading {
             position: fixed;
             inset: 0;
-            background: #0a0008;
+            background: #0f0f23;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 2000;
+            z-index: 3000;
         }
-
         #loading.hidden { display: none; }
 
         .loader {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             border: 4px solid #333;
-            border-top: 4px solid #ff2244;
+            border-top: 4px solid #48dbfb;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -424,7 +417,37 @@
 
         .loading-text {
             margin-top: 20px;
-            color: #666;
+            color: #48dbfb;
+        }
+
+        /* GAME OVER / WIN SCREENS */
+        .overlay-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+        }
+        .overlay-screen.active { display: flex; }
+
+        .overlay-screen h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .overlay-screen.gameover h1 { color: #ff6b6b; text-shadow: 0 0 30px #ff0000; }
+        .overlay-screen.win h1 { color: #48dbfb; text-shadow: 0 0 30px #48dbfb; }
+
+        .overlay-screen p {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .overlay-screen .btn-modal {
+            margin: 10px;
         }
     </style>
 </head>
@@ -432,88 +455,88 @@
     <!-- LOADING -->
     <div id="loading">
         <div class="loader"></div>
-        <p class="loading-text">Cargando mundo 3D...</p>
+        <p class="loading-text">Cargando PlayHub...</p>
     </div>
 
-    <!-- MAIN MENU -->
-    <div id="mainMenu">
-        <h1 class="title">THE FORGOTTEN PLAYROOM</h1>
-        <p class="subtitle">3D Horror Experience</p>
+    <!-- HUB PRINCIPAL -->
+    <div id="hub">
+        <div class="header">
+            <h1 class="logo">🎮 PlayHub</h1>
+            <p class="tagline">Tu mundo de juegos ilimitado</p>
+        </div>
 
-        <div id="skinSelector">
-            <div class="skin-title">👤 ELIGE TU PERSONAJE</div>
-            <div class="skins-grid" id="skinsGrid">
-                <!-- Skins se generan con JS -->
+        <!-- PLAYER CARD -->
+        <div class="player-card">
+            <div class="avatar" id="playerAvatar">😎</div>
+            <div class="player-info">
+                <h3>Jugador</h3>
+                <div class="player-stats">
+                    <div class="stat">🎮 <span id="gamesPlayed">0</span> jugados</div>
+                    <div class="stat">⭐ <span id="totalCoins">0</span></div>
+                    <div class="stat">🏆 <span id="wins">0</span> victorias</div>
+                </div>
             </div>
         </div>
 
-        <button class="btn" id="playBtn">🎮 JUGAR</button>
-        <button class="btn" id="controlsBtn">⚙️ CONTROLES</button>
-        <p style="color: #666; margin-top: 20px; font-size: 0.8rem;">
-            ⚠️ Terror psicológico - Mayores de 12
-        </p>
-    </div>
-
-    <!-- GAME CONTAINER -->
-    <canvas id="gameCanvas"></canvas>
-
-    <!-- HUD -->
-    <div id="stats" style="display: none;">
-        <div class="stat-bar">
-            <span class="stat-icon">❤️</span>
-            <div class="stat-bar-bg"><div class="stat-bar-fill" id="healthFill" style="width: 100%;"></div></div>
+        <!-- CATEGORÍAS -->
+        <div class="categories">
+            <button class="category-btn active" data-cat="all">🌟 Todos</button>
+            <button class="category-btn" data-cat="horror">👹 Terror</button>
+            <button class="category-btn" data-cat="adventure">🗺️ Aventura</button>
+            <button class="category-btn" data-cat="racing">🏎️ Carreras</button>
+            <button class="category-btn" data-cat="survival">🧟 Supervivencia</button>
+            <button class="category-btn" data-cat="puzzle">🧩 Puzzle</button>
         </div>
-        <div class="stat-bar">
-            <span class="stat-icon">⚡</span>
-            <div class="stat-bar-bg"><div class="stat-bar-fill" id="staminaFill" style="width: 100%;"></div></div>
-        </div>
-        <div class="stat-bar">
-            <span class="stat-icon">🔦</span>
-            <div class="stat-bar-bg"><div class="stat-bar-fill" id="lightFill" style="width: 100%;"></div></div>
+
+        <!-- GRID DE JUEGOS -->
+        <div class="games-grid" id="gamesGrid">
+            <!-- Se llena con JS -->
         </div>
     </div>
 
-    <div id="levelInfo" style="display: none;">
-        <div style="color: #ff2244; font-weight: bold;">CAPÍTULO <span id="chapterNum">1</span></div>
-        <div style="color: #888; font-size: 0.8rem;" id="chapterName">La Entrada</div>
+    <!-- CONTENEDOR DE JUEGOS -->
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
     </div>
 
-    <div id="crosshair" style="display: none;"></div>
+    <!-- BACK BUTTON -->
+    <button class="back-btn" id="backBtn" style="display: none;">
+        ← Volver al Hub
+    </button>
 
-    <div id="vignette"></div>
-
-    <!-- CHAPTER SCREEN -->
-    <div id="chapterScreen">
-        <h1 id="chapTitle">CAPÍTULO 1</h1>
-        <h2 id="chapSub">La Entrada</h2>
-        <p class="tap-hint">👆 Toca para comenzar</p>
+    <!-- GAME HUD -->
+    <div class="game-hud" id="gameHud">
+        <div class="hud-stat">❤️ <span id="hudHealth">100</span></div>
+        <div class="hud-stat">⭐ <span id="hudCoins">0</span></div>
+        <div class="hud-stat">🏆 Nivel <span id="hudLevel">1</span></div>
     </div>
 
-    <!-- GAME OVER -->
-    <div id="gameOver">
+    <!-- SKIN MODAL -->
+    <div id="skinModal">
+        <div class="modal-content">
+            <h2>🎭 Elige tu Personaje</h2>
+            <div class="skins-grid-modal" id="skinsGridModal">
+                <!-- Se llena con JS -->
+            </div>
+            <button class="btn-modal" id="startGameBtn">🎮 JUGAR</button>
+            <button class="btn-modal secondary" id="cancelSkinBtn">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div class="overlay-screen gameover" id="gameOverScreen">
         <h1>💀 GAME OVER</h1>
-        <p id="deathMsg">Te atraparon...</p>
-        <button class="btn" id="retryBtn">🔄 REINTENTAR</button>
-        <button class="btn" id="menuBtn">🏠 MENÚ</button>
+        <p>¡No te rindas, inténtalo de nuevo!</p>
+        <button class="btn-modal" id="retryBtn">🔄 Reintentar</button>
+        <button class="btn-modal secondary" id="backToHubBtn">🏠 Volver al Hub</button>
     </div>
 
-    <!-- VICTORY -->
-    <div id="victory">
-        <h1>🎉 ¡ESCAPASTE!</h1>
-        <p>Sobreviviste a The Forgotten Playroom</p>
-        <button class="btn" id="playAgainBtn">🔄 JUGAR DE NUEVO</button>
-        <button class="btn" id="menuBtn2">🏠 MENÚ</button>
-    </div>
-
-    <!-- MOBILE CONTROLS -->
-    <div id="mobileControls">
-        <div id="joystick">
-            <div id="joystickKnob"></div>
-        </div>
-        <div class="right-buttons">
-            <button class="action-btn" id="runBtn">🏃</button>
-            <button class="action-btn" id="flashlightBtn">🔦</button>
-        </div>
+    <!-- WIN SCREEN -->
+    <div class="overlay-screen win" id="winScreen">
+        <h1>🎉 ¡VICTORIA!</h1>
+        <p>¡Completaste el juego!</p>
+        <button class="btn-modal" id="playAgainBtn">🔄 Jugar de nuevo</button>
+        <button class="btn-modal secondary" id="backToHubBtn2">🏠 Volver al Hub</button>
     </div>
 
     <!-- THREE.JS -->
@@ -521,208 +544,343 @@
 
     <script>
         // ========================================
-        // CONFIGURACIÓN DEL JUEGO
+        // DATOS DE JUEGOS
         // ========================================
 
-        const CHAPTERS = [
-            'La Entrada',
-            'El Pasillo Oscuro',
-            'La Sala de Juguetes',
-            'El Taller Abandonado',
-            'La Salida'
+        const GAMES = [
+            {
+                id: 'forgotten-playroom',
+                name: 'The Forgotten Playroom',
+                desc: 'Escapa de una fábrica abandonada llena de juguetes terroríficos. ¡5 capítulos de puro terror!',
+                category: 'horror',
+                icon: '🏚️',
+                badge: 'popular',
+                players: 1247,
+                difficulty: 'Difícil',
+                colors: { primary: '#ff2244', secondary: '#1a0a1a' }
+            },
+            {
+                id: 'obby-adventure',
+                name: 'Obby Adventure',
+                desc: 'Supera obstáculos imposibles en este parqueo de adrenalina. ¡Llega al final sin caer!',
+                category: 'adventure',
+                icon: '🏃',
+                badge: 'new',
+                players: 892,
+                difficulty: 'Medio',
+                colors: { primary: '#48dbfb', secondary: '#0d3320' }
+            },
+            {
+                id: 'speed-racers',
+                name: 'Speed Racers',
+                desc: 'Competiciones de velocidad en circuitos extremos. ¡Personaliza tu coche y gana!',
+                category: 'racing',
+                icon: '🏎️',
+                badge: 'hot',
+                players: 2341,
+                difficulty: 'Fácil',
+                colors: { primary: '#feca57', secondary: '#0d1f33' }
+            },
+            {
+                id: 'zombie-survival',
+                name: 'Zombie Survival',
+                desc: 'Sobrevive oleadas de zombis cada vez más difíciles. Construye,_defiende, ¡sobrevive!',
+                category: 'survival',
+                icon: '🧟',
+                badge: 'popular',
+                players: 1876,
+                difficulty: 'Difícil',
+                colors: { primary: '#ff6b6b', secondary: '#330d0d' }
+            },
+            {
+                id: 'escape-mansion',
+                name: 'Escape Mansion',
+                desc: 'Despiertas en una mansión misteriosa. Resuelve puzzles para escapar... si puedes.',
+                category: 'puzzle',
+                icon: '🏚️',
+                badge: 'new',
+                players: 654,
+                difficulty: 'Medio',
+                colors: { primary: '#a855f7', secondary: '#1f0d33' }
+            },
+            {
+                id: 'treasure-hunt',
+                name: 'Treasure Hunt',
+                desc: 'Explora islas, cuevas y mazmorras para encontrar tesoros escondidos.',
+                category: 'adventure',
+                icon: '💎',
+                badge: null,
+                players: 432,
+                difficulty: 'Fácil',
+                colors: { primary: '#feca57', secondary: '#0d3320' }
+            },
+            {
+                id: 'build-tycoon',
+                name: 'Build Tycoon',
+                desc: 'Construye tu imperio. Compra propiedades, mejora edificios, ¡conviértete en millonario!',
+                category: 'tycoon',
+                icon: '🏗️',
+                badge: 'hot',
+                players: 3102,
+                difficulty: 'Medio',
+                colors: { primary: '#48dbfb', secondary: '#332a0d' }
+            },
+            {
+                id: 'mirror-maze',
+                name: 'Mirror Maze',
+                desc: 'Un laberinto de espejos donde nada es lo que parece. Encuentra la salida... si existe.',
+                category: 'puzzle',
+                icon: '🪞',
+                badge: null,
+                players: 287,
+                difficulty: 'Difícil',
+                colors: { primary: '#a855f7', secondary: '#1f0d33' }
+            }
         ];
 
         const SKINS = [
-            { id: 'default', name: 'Alex', colors: { body: '#3498db', head: '#f5d0a9' }, unlocked: true },
-            { id: 'hero', name: 'Héroe', colors: { body: '#e74c3c', head: '#f5d0a9' }, unlocked: true },
-            { id: 'ninja', name: 'Ninja', colors: { body: '#2c3e50', head: '#2c3e50' }, unlocked: true },
-            { id: 'robot', name: 'Robot', colors: { body: '#95a5a6', head: '#7f8c8d' }, unlocked: true },
-            { id: 'ghost', name: 'Fantasma', colors: { body: '#ecf0f1', head: '#bdc3c7' }, unlocked: false, unlockCh: 2 },
-            { id: 'fire', name: 'Fuego', colors: { body: '#e67e22', head: '#f39c12' }, unlocked: false, unlockCh: 3 },
-            { id: 'ice', name: 'Hielo', colors: { body: '#3498db', head: '#85c1e9' }, unlocked: false, unlockCh: 4 },
-            { id: 'gold', name: 'Dorado', colors: { body: '#f1c40f', head: '#f5d0a9' }, unlocked: false, unlockCh: 5 }
+            { id: 'default', icon: '😎', name: 'Cool', unlocked: true },
+            { id: 'ninja', icon: '🥷', name: 'Ninja', unlocked: true },
+            { id: 'robot', icon: '🤖', name: 'Robot', unlocked: true },
+            { id: 'hero', icon: '🦸', name: 'Héroe', unlocked: true },
+            { id: 'alien', icon: '👽', name: 'Alien', unlocked: false, cost: 100 },
+            { id: 'ghost', icon: '👻', name: 'Fantasma', unlocked: false, cost: 150 },
+            { id: 'wizard', icon: '🧙', name: 'Mago', unlocked: false, cost: 200 },
+            { id: 'skeleton', icon: '💀', name: 'Esqueleto', unlocked: false, cost: 250 },
+            { id: 'dragon', icon: '🐉', name: 'Dragón', unlocked: false, cost: 500 },
+            { id: 'unicorn', icon: '🦄', name: 'Unicornio', unlocked: false, cost: 750 },
+            { id: 'astronaut', icon: '👨‍🚀', name: 'Astronauta', unlocked: false, cost: 1000 },
+            { id: 'king', icon: '👑', name: 'Rey', unlocked: false, cost: 2000 }
         ];
 
-        const DIFFICULTY = {
-            enemySpeed: 0.03,
-            enemySpeedPerChapter: 0.005,
-            spawnDistance: 30,
-            collisionRadius: 1.5,
-            damagePerHit: 2,
-            viewDistance: 15,
-            chaseDistance: 10
-        };
-
         // ========================================
-        // ESTADO DEL JUEGO
+        // ESTADO
         // ========================================
 
-        let scene, camera, renderer, player, flashlight;
-        let enemies = [];
-        let collectibles = [];
-        let walls = [];
-        let exitDoor;
-
-        const state = {
-            screen: 'menu',
-            chapter: 1,
+        let state = {
+            currentGame: null,
             selectedSkin: 'default',
-            player: { x: 0, y: 0, hp: 100, stamina: 100, light: 100 },
-            keys: {},
-            running: false,
-            joystick: { x: 0, y: 0, active: false }
+            coins: parseInt(localStorage.getItem('playhub_coins') || '0'),
+            gamesPlayed: parseInt(localStorage.getItem('playhub_games') || '0'),
+            wins: parseInt(localStorage.getItem('playhub_wins') || '0'),
+            unlockedSkins: JSON.parse(localStorage.getItem('playhub_skins') || '["default","ninja","robot","hero"]')
         };
-
-        const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
         // ========================================
         // INICIALIZACIÓN
         // ========================================
 
         function init() {
-            console.log('🎮 Iniciando The Forgotten Playroom 3D...');
-
-            // Setup Skins UI
-            setupSkins();
-
-            // Setup Events
-            document.getElementById('playBtn').addEventListener('click', startGame);
-            document.getElementById('retryBtn').addEventListener('click', restartGame);
-            document.getElementById('menuBtn').addEventListener('click', goToMenu);
-            document.getElementById('playAgainBtn').addEventListener('click', restartGame);
-            document.getElementById('menuBtn2').addEventListener('click', goToMenu);
-            document.getElementById('chapterScreen').addEventListener('click', hideChapter);
-
-            // Keyboard
-            document.addEventListener('keydown', e => state.keys[e.code] = true);
-            document.addEventListener('keyup', e => state.keys[e.code] = false);
-
-            // Mobile joystick
-            if (IS_MOBILE) setupMobileControls();
-
-            // Hide loading
-            setTimeout(() => {
-                document.getElementById('loading').classList.add('hidden');
-            }, 500);
-
-            console.log('✅ Juego listo');
+            loadPlayerData();
+            renderGames('all');
+            setupEventListeners();
+            document.getElementById('loading').classList.add('hidden');
         }
 
-        function setupSkins() {
-            const grid = document.getElementById('skinsGrid');
+        function loadPlayerData() {
+            document.getElementById('totalCoins').textContent = state.coins;
+            document.getElementById('gamesPlayed').textContent = state.gamesPlayed;
+            document.getElementById('wins').textContent = state.wins;
+        }
+
+        function savePlayerData() {
+            localStorage.setItem('playhub_coins', state.coins);
+            localStorage.setItem('playhub_games', state.gamesPlayed);
+            localStorage.setItem('playhub_wins', state.wins);
+            localStorage.setItem('playhub_skins', JSON.stringify(state.unlockedSkins));
+        }
+
+        // ========================================
+        // RENDER JUEGOS
+        // ========================================
+
+        function renderGames(category) {
+            const grid = document.getElementById('gamesGrid');
+            const filtered = category === 'all' ? GAMES : GAMES.filter(g => g.category === category);
+
+            grid.innerHTML = filtered.map(game => `
+                <div class="game-card ${game.category}" data-game="${game.id}">
+                    <div class="game-thumb">
+                        ${game.badge ? `<span class="game-badge ${game.badge}">${game.badge.toUpperCase()}</span>` : ''}
+                        <span style="font-size: 4rem;">${game.icon}</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.name}</h3>
+                        <p class="game-desc">${game.desc}</p>
+                        <div class="game-meta">
+                            <div class="players-online">${game.players.toLocaleString()} jugando</div>
+                            <button class="play-btn">▶ JUGAR</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click events
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', () => selectGame(card.dataset.game));
+            });
+        }
+
+        // ========================================
+        // SELECCIONAR JUEGO
+        // ========================================
+
+        function selectGame(gameId) {
+            state.currentGame = GAMES.find(g => g.id === gameId);
+            if (!state.currentGame) return;
+
+            showSkinModal();
+        }
+
+        function showSkinModal() {
+            const grid = document.getElementById('skinsGridModal');
             grid.innerHTML = '';
 
             SKINS.forEach(skin => {
+                const unlocked = state.unlockedSkins.includes(skin.id);
                 const div = document.createElement('div');
-                div.className = 'skin-option' + (skin.unlocked ? '' : ' locked');
-                if (state.selectedSkin === skin.id) div.classList.add('selected');
+                div.className = `skin-option-modal ${unlocked ? '' : 'locked'} ${state.selectedSkin === skin.id ? 'selected' : ''}`;
 
                 div.innerHTML = `
-                    <div class="skin-preview" style="background: ${skin.colors.body};"></div>
-                    <div class="skin-name">${skin.unlocked ? skin.name : '🔒 Nv.' + skin.unlockCh}</div>
+                    <div class="skin-icon">${skin.icon}</div>
+                    <div class="skin-name-modal">${unlocked ? skin.name : `🔒 ${skin.cost}⭐`}</div>
                 `;
 
-                if (skin.unlocked) {
-                    div.addEventListener('click', () => selectSkin(skin.id));
+                if (unlocked) {
+                    div.addEventListener('click', () => {
+                        state.selectedSkin = skin.id;
+                        showSkinModal();
+                    });
+                } else if (state.coins >= skin.cost) {
+                    div.addEventListener('click', () => {
+                        state.coins -= skin.cost;
+                        state.unlockedSkins.push(skin.id);
+                        state.selectedSkin = skin.id;
+                        savePlayerData();
+                        loadPlayerData();
+                        showSkinModal();
+                    });
                 }
 
                 grid.appendChild(div);
             });
+
+            document.getElementById('skinModal').classList.add('active');
         }
 
-        function selectSkin(skinId) {
-            state.selectedSkin = skinId;
-            setupSkins();
+        function startGame() {
+            document.getElementById('skinModal').classList.remove('active');
+            document.getElementById('hub').classList.add('hidden');
+            document.getElementById('gameContainer').classList.add('active');
+            document.getElementById('backBtn').classList.add('active');
+            document.getElementById('gameHud').classList.add('active');
+
+            state.gamesPlayed++;
+            savePlayerData();
+            loadPlayerData();
+
+            // Update avatar
+            const skin = SKINS.find(s => s.id === state.selectedSkin);
+            document.getElementById('playerAvatar').textContent = skin ? skin.icon : '😎';
+
+            // Iniciar juego según el tipo
+            initGame(state.currentGame.id);
         }
 
-        function setupMobileControls() {
-            const joystick = document.getElementById('joystick');
-            const knob = document.getElementById('joystickKnob');
-            const rect = joystick.getBoundingClientRect();
+        function backToHub() {
+            document.getElementById('hub').classList.remove('hidden');
+            document.getElementById('gameContainer').classList.remove('active');
+            document.getElementById('backBtn').classList.remove('active');
+            document.getElementById('gameHud').classList.remove('active');
+            document.getElementById('gameOverScreen').classList.remove('active');
+            document.getElementById('winScreen').classList.remove('active');
 
-            joystick.addEventListener('touchstart', e => {
-                e.preventDefault();
-                state.joystick.active = true;
-            });
-
-            joystick.addEventListener('touchmove', e => {
-                e.preventDefault();
-                const touch = e.touches[0];
-                const x = (touch.clientX - rect.left - rect.width/2) / (rect.width/2);
-                const y = (touch.clientY - rect.top - rect.height/2) / (rect.height/2);
-
-                state.joystick.x = Math.max(-1, Math.min(1, x));
-                state.joystick.y = Math.max(-1, Math.min(1, y));
-
-                knob.style.transform = `translate(calc(-50% + ${x * 35}px), calc(-50% + ${y * 35}px))`;
-            });
-
-            joystick.addEventListener('touchend', e => {
-                e.preventDefault();
-                state.joystick.active = false;
-                state.joystick.x = 0;
-                state.joystick.y = 0;
-                knob.style.transform = 'translate(-50%, -50%)';
-            });
-
-            document.getElementById('runBtn').addEventListener('touchstart', () => state.running = true);
-            document.getElementById('runBtn').addEventListener('touchend', () => state.running = false);
-            document.getElementById('flashlightBtn').addEventListener('click', toggleFlashlight);
+            state.currentGame = null;
         }
 
-        function toggleFlashlight() {
-            if (flashlight) {
-                flashlight.visible = !flashlight.visible;
+        // ========================================
+        // MOTOR DE JUEGO (THREE.JS)
+        // ========================================
+
+        let scene, camera, renderer, player, playerMesh;
+        let enemies = [], collectibles = [], obstacles = [];
+        let gameActive = false;
+        let health = 100, coins = 0, level = 1;
+
+        function initGame(gameId) {
+            gameActive = true;
+            health = 100;
+            coins = 0;
+            level = 1;
+            updateHUD();
+
+            // Setup Three.js
+            setupThreeJS();
+
+            // Crear nivel según juego
+            switch(gameId) {
+                case 'forgotten-playroom':
+                    createHorrorLevel();
+                    break;
+                case 'obby-adventure':
+                    createObbyLevel();
+                    break;
+                case 'speed-racers':
+                    createRacingLevel();
+                    break;
+                case 'zombie-survival':
+                    createSurvivalLevel();
+                    break;
+                case 'escape-mansion':
+                case 'mirror-maze':
+                    createPuzzleLevel();
+                    break;
+                case 'treasure-hunt':
+                    createAdventureLevel();
+                    break;
+                case 'build-tycoon':
+                    createTycoonLevel();
+                    break;
+                default:
+                    createHorrorLevel();
             }
-        }
 
-        // ========================================
-        // THREE.JS SETUP
-        // ========================================
+            gameLoop();
+        }
 
         function setupThreeJS() {
-            // Scene
+            // Clear previous
+            if (scene) {
+                enemies.forEach(e => scene.remove(e.mesh));
+                collectibles.forEach(c => scene.remove(c));
+                obstacles.forEach(o => scene.remove(o));
+                if (player) scene.remove(player);
+            }
+            enemies = [];
+            collectibles = [];
+            obstacles = [];
+
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x0a0a0a);
-            scene.fog = new THREE.Fog(0x0a0a0a, 0, DIFFICULTY.viewDistance * 2);
 
-            // Camera
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 5, 10);
+            camera.position.set(0, 10, 15);
 
-            // Renderer
             renderer = new THREE.WebGLRenderer({
                 canvas: document.getElementById('gameCanvas'),
                 antialias: true
             });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-        }
-
-        function createLevel() {
-            // Clear previous
-            if (scene) {
-                enemies.forEach(e => scene.remove(e.mesh));
-                walls.forEach(w => scene.remove(w));
-                collectibles.forEach(c => scene.remove(c.mesh));
-                if (player) scene.remove(player);
-                if (flashlight) scene.remove(flashlight);
-                if (exitDoor) scene.remove(exitDoor);
-            }
-            enemies = [];
-            walls = [];
-            collectibles = [];
-
-            // Ambient light (muy oscuro para terror)
-            const ambient = new THREE.AmbientLight(0x111111);
+            // Lighting
+            const ambient = new THREE.AmbientLight(0x333333);
             scene.add(ambient);
+
+            const directional = new THREE.DirectionalLight(0xffffff, 0.5);
+            directional.position.set(10, 20, 10);
+            directional.castShadow = true;
+            scene.add(directional);
 
             // Floor
             const floorGeo = new THREE.PlaneGeometry(100, 100);
@@ -732,183 +890,317 @@
             floor.receiveShadow = true;
             scene.add(floor);
 
-            // Walls
-            createWalls();
-
             // Player
-            createPlayer();
+            const skin = SKINS.find(s => s.id === state.selectedSkin);
+            const skinColor = skin?.id === 'ninja' ? 0x2c3e50 :
+                             skin?.id === 'robot' ? 0x95a5a6 :
+                             skin?.id === 'hero' ? 0xe74c3c :
+                             skin?.id === 'alien' ? 0x2ecc71 :
+                             skin?.id === 'ghost' ? 0xecf0f1 :
+                             skin?.id === 'wizard' ? 0x9b59b6 :
+                             skin?.id === 'skeleton' ? 0xffffff :
+                             skin?.id === 'dragon' ? 0x27ae60 :
+                             skin?.id === 'unicorn' ? 0xe91e63 :
+                             skin?.id === 'astronaut' ? 0x3498db :
+                             skin?.id === 'king' ? 0xf1c40f : 0x3498db;
 
-            // Enemies
-            spawnEnemies();
-
-            // Exit
-            createExit();
-
-            // Collectibles (baterías para linterna)
-            createCollectibles();
-        }
-
-        function createWalls() {
-            const wallMat = new THREE.MeshLambertMaterial({ color: 0x2a1a2a });
-
-            // Paredes exteriores
-            const wallPositions = [
-                { x: 0, z: -50, w: 100, h: 8, d: 1 },
-                { x: 0, z: 50, w: 100, h: 8, d: 1 },
-                { x: -50, z: 0, w: 1, h: 8, d: 100 },
-                { x: 50, z: 0, w: 1, h: 8, d: 100 }
-            ];
-
-            // Paredes internas según capítulo
-            const internalWalls = [
-                // Capítulo 1: simples
-                { x: -20, z: 0, w: 1, h: 8, d: 30 },
-                { x: 20, z: 10, w: 1, h: 8, d: 20 },
-                // Capítulo 2+: más paredes
-                { x: 0, z: -20, w: 20, h: 8, d: 1 },
-                { x: -10, z: 20, w: 30, h: 8, d: 1 }
-            ];
-
-            const allWalls = [...wallPositions];
-            if (state.chapter > 1) allWalls.push(...internalWalls.slice(2));
-
-            allWalls.forEach(w => {
-                const geo = new THREE.BoxGeometry(w.w, w.h, w.d);
-                const mesh = new THREE.Mesh(geo, wallMat);
-                mesh.position.set(w.x, w.h/2, w.z);
-                mesh.castShadow = true;
-                mesh.receiveShadow = true;
-                scene.add(mesh);
-                walls.push(mesh);
-            });
-        }
-
-        function createPlayer() {
-            const skin = SKINS.find(s => s.id === state.selectedSkin) || SKINS[0];
-
-            // Grupo del jugador
             player = new THREE.Group();
 
-            // Cuerpo (cilindro)
             const bodyGeo = new THREE.CylinderGeometry(0.4, 0.5, 1.2, 8);
-            const bodyMat = new THREE.MeshLambertMaterial({ color: skin.colors.body });
+            const bodyMat = new THREE.MeshLambertMaterial({ color: skinColor });
             const body = new THREE.Mesh(bodyGeo, bodyMat);
             body.position.y = 0.6;
             body.castShadow = true;
             player.add(body);
 
-            // Cabeza
             const headGeo = new THREE.SphereGeometry(0.35, 8, 8);
-            const headMat = new THREE.MeshLambertMaterial({ color: skin.colors.head });
+            const headMat = new THREE.MeshLambertMaterial({ color: 0xf5d0a9 });
             const head = new THREE.Mesh(headGeo, headMat);
             head.position.y = 1.5;
             head.castShadow = true;
             player.add(head);
 
-            // Ojos (para ver dirección)
-            const eyeGeo = new THREE.SphereGeometry(0.05, 8, 8);
-            const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-            const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-            const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-            leftEye.position.set(-0.12, 1.55, 0.3);
-            rightEye.position.set(0.12, 1.55, 0.3);
-            player.add(leftEye);
-            player.add(rightEye);
-
             player.position.set(0, 0, 0);
             scene.add(player);
 
-            // Flashlight (luz puntual)
-            flashlight = new THREE.SpotLight(0xffffaa, 1, 20, Math.PI / 6, 0.5);
-            flashlight.target.position.set(0, 0, -1);
-            player.add(flashlight);
-            player.add(flashlight.target);
-            flashlight.position.set(0, 1.5, 0);
-            flashlight.castShadow = true;
+            // Controls
+            document.addEventListener('keydown', onKeyDown);
+            document.addEventListener('keyup', onKeyUp);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
         }
 
-        function spawnEnemies() {
-            const count = state.chapter + 1;
-            const types = ['boogo', 'catstar', 'robot', 'rat', 'slime'];
-            const colors = [0x4488ff, 0xdd8822, 0x888888, 0x876543, 0x88ff88];
+        const keys = {};
+        function onKeyDown(e) { keys[e.code] = true; }
+        function onKeyUp(e) { keys[e.code] = false; }
 
-            for (let i = 0; i < count; i++) {
-                // Spawn lejos del jugador
-                let x, z;
-                do {
-                    x = (Math.random() - 0.5) * 80;
-                    z = (Math.random() - 0.5) * 80;
-                } while (Math.sqrt(x*x + z*z) < DIFFICULTY.spawnDistance);
+        // ========================================
+        // NIVELES POR TIPO
+        // ========================================
 
-                const enemyGroup = new THREE.Group();
+        function createHorrorLevel() {
+            scene.background = new THREE.Color(0x0a0510);
+            scene.fog = new THREE.Fog(0x0a0510, 0, 30);
 
-                // Cuerpo del enemigo
-                const bodyGeo = new THREE.SphereGeometry(0.8, 8, 8);
-                const bodyMat = new THREE.MeshLambertMaterial({ color: colors[i % colors.length] });
-                const body = new THREE.Mesh(bodyGeo, bodyMat);
-                body.position.y = 0.8;
-                body.castShadow = true;
-                enemyGroup.add(body);
+            // Walls
+            const wallMat = new THREE.MeshLambertMaterial({ color: 0x2a1a2a });
+            for (let i = 0; i < 10; i++) {
+                const wallGeo = new THREE.BoxGeometry(1, 4, 10);
+                const wall = new THREE.Mesh(wallGeo, wallMat);
+                wall.position.set((Math.random() - 0.5) * 60, 2, (Math.random() - 0.5) * 60);
+                wall.castShadow = true;
+                scene.add(wall);
+                obstacles.push(wall);
+            }
 
-                // Ojos brillantes
-                const eyeGeo = new THREE.SphereGeometry(0.15, 8, 8);
-                const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-                const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-                const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-                leftEye.position.set(-0.3, 1, 0.6);
-                rightEye.position.set(0.3, 1, 0.6);
-                enemyGroup.add(leftEye);
-                enemyGroup.add(rightEye);
+            // Enemies
+            const enemyMat = new THREE.MeshLambertMaterial({ color: 0xff2244 });
+            for (let i = 0; i < 5; i++) {
+                const enemyGeo = new THREE.SphereGeometry(0.8, 8, 8);
+                const enemy = new THREE.Mesh(enemyGeo, enemyMat);
+                enemy.position.set((Math.random() - 0.5) * 40, 0.8, (Math.random() - 0.5) * 40);
+                scene.add(enemy);
+                enemies.push({ mesh: enemy, speed: 0.03 + Math.random() * 0.02 });
+            }
 
-                enemyGroup.position.set(x, 0, z);
+            // Exit
+            const exitGeo = new THREE.BoxGeometry(2, 3, 0.2);
+            const exitMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.5 });
+            const exit = new THREE.Mesh(exitGeo, exitMat);
+            exit.position.set(40, 1.5, 40);
+            scene.add(exit);
+            collectibles.push(exit);
+        }
 
-                enemies.push({
-                    mesh: enemyGroup,
-                    type: types[i % types.length],
-                    speed: DIFFICULTY.enemySpeed + state.chapter * DIFFICULTY.enemySpeedPerChapter,
-                    chaseMode: false
-                });
+        function createObbyLevel() {
+            scene.background = new THREE.Color(0x87CEEB);
 
-                scene.add(enemyGroup);
+            // Platforms
+            const platformMat = new THREE.MeshLambertMaterial({ color: 0x48dbfb });
+            for (let i = 0; i < 20; i++) {
+                const size = 2 + Math.random() * 3;
+                const platformGeo = new THREE.BoxGeometry(size, 0.5, size);
+                const platform = new THREE.Mesh(platformGeo, platformMat);
+                platform.position.set(
+                    (i + 1) * 5,
+                    0.25 + Math.random() * 2,
+                    (Math.random() - 0.5) * 10
+                );
+                platform.castShadow = true;
+                scene.add(platform);
+                obstacles.push(platform);
+            }
+
+            // Goal
+            const goalGeo = new THREE.BoxGeometry(3, 3, 3);
+            const goalMat = new THREE.MeshBasicMaterial({ color: 0xfeca57 });
+            const goal = new THREE.Mesh(goalGeo, goalMat);
+            goal.position.set(105, 1.5, 0);
+            scene.add(goal);
+            collectibles.push(goal);
+
+            // Coins
+            const coinMat = new THREE.MeshBasicMaterial({ color: 0xf1c40f });
+            for (let i = 0; i < 15; i++) {
+                const coinGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.1, 16);
+                const coin = new THREE.Mesh(coinGeo, coinMat);
+                coin.position.set(
+                    (i + 1) * 6,
+                    2 + Math.random() * 3,
+                    (Math.random() - 0.5) * 8
+                );
+                scene.add(coin);
+                collectibles.push(coin);
             }
         }
 
-        function createExit() {
-            const exitGeo = new THREE.BoxGeometry(2, 3, 0.2);
-            const exitMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.5 });
+        function createRacingLevel() {
+            scene.background = new THREE.Color(0x1a3a5c);
 
-            exitDoor = new THREE.Mesh(exitGeo, exitMat);
-            exitDoor.position.set(40, 1.5, 40);
+            // Track
+            const trackGeo = new THREE.PlaneGeometry(10, 200);
+            const trackMat = new THREE.MeshLambertMaterial({ color: 0x333333 });
+            const track = new THREE.Mesh(trackGeo, trackMat);
+            track.rotation.x = -Math.PI / 2;
+            track.position.z = 50;
+            scene.add(track);
 
-            // Glow effect
-            const glowGeo = new THREE.BoxGeometry(2.5, 3.5, 0.1);
-            const glowMat = new THREE.MeshBasicMaterial({ color: 0x00ff66, transparent: true, opacity: 0.2 });
-            const glow = new THREE.Mesh(glowGeo, glowMat);
-            exitDoor.add(glow);
+            // Obstacles
+            const obsMat = new THREE.MeshLambertMaterial({ color: 0xff6b6b });
+            for (let i = 0; i < 30; i++) {
+                const obsGeo = new THREE.BoxGeometry(0.5, 1, 0.5);
+                const obs = new THREE.Mesh(obsGeo, obsMat);
+                obs.position.set(
+                    (Math.random() - 0.5) * 8,
+                    0.5,
+                    10 + i * 6
+                );
+                scene.add(obs);
+                obstacles.push(obs);
+            }
 
-            scene.add(exitDoor);
+            // Finish
+            const finishGeo = new THREE.BoxGeometry(12, 5, 0.2);
+            const finishMat = new THREE.MeshBasicMaterial({ color: 0xfeca57 });
+            const finish = new THREE.Mesh(finishGeo, finishMat);
+            finish.position.set(0, 2.5, 190);
+            scene.add(finish);
+            collectibles.push(finish);
         }
 
-        function createCollectibles() {
-            const count = 3 + state.chapter;
+        function createSurvivalLevel() {
+            scene.background = new THREE.Color(0x1a0a0a);
+            scene.fog = new THREE.Fog(0x1a0a0a, 0, 25);
 
-            for (let i = 0; i < count; i++) {
-                const x = (Math.random() - 0.5) * 70;
-                const z = (Math.random() - 0.5) * 70;
+            // Barricades
+            const barMat = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+            for (let i = 0; i < 8; i++) {
+                const barGeo = new THREE.BoxGeometry(2, 1.5, 0.3);
+                const bar = new THREE.Mesh(barGeo, barMat);
+                bar.position.set(
+                    (Math.random() - 0.5) * 40,
+                    0.75,
+                    (Math.random() - 0.5) * 40
+                );
+                scene.add(bar);
+                obstacles.push(bar);
+            }
 
-                const batGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.6, 8);
-                const batMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
-                const battery = new THREE.Mesh(batGeo, batMat);
+            // Zombies (enemies)
+            const zombieMat = new THREE.MeshLambertMaterial({ color: 0x4a7c4e });
+            for (let i = 0; i < 10; i++) {
+                const zombieGeo = new THREE.CapsuleGeometry(0.4, 1, 4, 8);
+                const zombie = new THREE.Mesh(zombieGeo, zombieMat);
+                zombie.position.set(
+                    (Math.random() - 0.5) * 50,
+                    1,
+                    (Math.random() - 0.5) * 50
+                );
+                scene.add(zombie);
+                enemies.push({ mesh: zombie, speed: 0.02 });
+            }
 
-                battery.position.set(x, 0.5, z);
-                battery.rotation.z = Math.PI / 2;
+            // Ammo/Health pickups
+            const pickupMat = new THREE.MeshBasicMaterial({ color: 0xff6b6b });
+            for (let i = 0; i < 10; i++) {
+                const pickupGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+                const pickup = new THREE.Mesh(pickupGeo, pickupMat);
+                pickup.position.set(
+                    (Math.random() - 0.5) * 30,
+                    0.25,
+                    (Math.random() - 0.5) * 30
+                );
+                scene.add(pickup);
+                collectibles.push(pickup);
+            }
+        }
 
-                collectibles.push({
-                    mesh: battery,
-                    collected: false
+        function createPuzzleLevel() {
+            scene.background = new THREE.Color(0x1a1a2e);
+
+            // Maze walls
+            const wallMat = new THREE.MeshLambertMaterial({ color: 0x2c3e50 });
+            for (let i = 0; i < 15; i++) {
+                const wallGeo = new THREE.BoxGeometry(1, 3, 5 + Math.random() * 5);
+                const wall = new THREE.Mesh(wallGeo, wallMat);
+                wall.position.set(
+                    (Math.random() - 0.5) * 40,
+                    1.5,
+                    (Math.random() - 0.5) * 40
+                );
+                wall.rotation.y = Math.random() * Math.PI / 2;
+                scene.add(wall);
+                obstacles.push(wall);
+            }
+
+            // Keys
+            const keyMat = new THREE.MeshBasicMaterial({ color: 0xf1c40f });
+            for (let i = 0; i < 3; i++) {
+                const keyGeo = new THREE.TorusGeometry(0.3, 0.1, 8, 16);
+                const key = new THREE.Mesh(keyGeo, keyMat);
+                key.position.set(
+                    (Math.random() - 0.5) * 30,
+                    1,
+                    (Math.random() - 0.5) * 30
+                );
+                scene.add(key);
+                collectibles.push(key);
+            }
+
+            // Exit
+            const exitGeo = new THREE.BoxGeometry(2, 3, 0.2);
+            const exitMat = new THREE.MeshBasicMaterial({ color: 0x48dbfb });
+            const exit = new THREE.Mesh(exitGeo, exitMat);
+            exit.position.set(40, 1.5, 40);
+            scene.add(exit);
+            collectibles.push(exit);
+        }
+
+        function createAdventureLevel() {
+            scene.background = new THREE.Color(0x87CEEB);
+
+            // Trees
+            for (let i = 0; i < 20; i++) {
+                const trunkGeo = new THREE.CylinderGeometry(0.2, 0.3, 2, 8);
+                const trunkMat = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+                const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+
+                const leavesGeo = new THREE.SphereGeometry(1.5, 8, 8);
+                const leavesMat = new THREE.MeshLambertMaterial({ color: 0x228B22 });
+                const leaves = new THREE.Mesh(leavesGeo, leavesMat);
+                leaves.position.y = 2;
+
+                const tree = new THREE.Group();
+                tree.add(trunk);
+                tree.add(leaves);
+                tree.position.set(
+                    (Math.random() - 0.5) * 80,
+                    1,
+                    (Math.random() - 0.5) * 80
+                );
+                scene.add(tree);
+                obstacles.push(tree);
+            }
+
+            // Treasures
+            const treasureMat = new THREE.MeshBasicMaterial({ color: 0xf1c40f });
+            for (let i = 0; i < 10; i++) {
+                const treasureGeo = new THREE.BoxGeometry(0.5, 0.4, 0.3);
+                const treasure = new THREE.Mesh(treasureGeo, treasureMat);
+                treasure.position.set(
+                    (Math.random() - 0.5) * 60,
+                    0.2,
+                    (Math.random() - 0.5) * 60
+                );
+                scene.add(treasure);
+                collectibles.push(treasure);
+            }
+        }
+
+        function createTycoonLevel() {
+            scene.background = new THREE.Color(0x2c3e50);
+
+            // Buildings (to collect)
+            const buildingColors = [0x3498db, 0xe74c3c, 0x2ecc71, 0xf1c40f, 0x9b59b6];
+            for (let i = 0; i < 10; i++) {
+                const height = 2 + Math.random() * 4;
+                const buildingGeo = new THREE.BoxGeometry(2, height, 2);
+                const buildingMat = new THREE.MeshLambertMaterial({
+                    color: buildingColors[i % buildingColors.length]
                 });
-
-                scene.add(battery);
+                const building = new THREE.Mesh(buildingGeo, buildingMat);
+                building.position.set(
+                    (i % 5) * 6 - 12,
+                    height / 2,
+                    Math.floor(i / 5) * 6 - 3
+                );
+                building.castShadow = true;
+                scene.add(building);
+                collectibles.push(building);
             }
         }
 
@@ -917,10 +1209,7 @@
         // ========================================
 
         function gameLoop() {
-            if (state.screen !== 'playing') {
-                requestAnimationFrame(gameLoop);
-                return;
-            }
+            if (!gameActive) return;
 
             updatePlayer();
             updateEnemies();
@@ -932,253 +1221,186 @@
         }
 
         function updatePlayer() {
-            const speed = state.running ? 0.15 : 0.08;
-
-            // Input
+            const speed = 0.15;
             let dx = 0, dz = 0;
 
-            if (IS_MOBILE && state.joystick.active) {
-                dx = state.joystick.x * speed;
-                dz = state.joystick.y * speed;
-            } else {
-                if (state.keys['KeyW'] || state.keys['ArrowUp']) dz = -speed;
-                if (state.keys['KeyS'] || state.keys['ArrowDown']) dz = speed;
-                if (state.keys['KeyA'] || state.keys['ArrowLeft']) dx = -speed;
-                if (state.keys['KeyD'] || state.keys['ArrowRight']) dx = speed;
+            if (keys['KeyW'] || keys['ArrowUp']) dz = -speed;
+            if (keys['KeyS'] || keys['ArrowDown']) dz = speed;
+            if (keys['KeyA'] || keys['ArrowLeft']) dx = -speed;
+            if (keys['KeyD'] || keys['ArrowRight']) dx = speed;
 
-                state.running = state.keys['ShiftLeft'] || state.keys['ShiftRight'];
-            }
-
-            // Normalizar
+            // Normalize diagonal movement
             if (dx !== 0 && dz !== 0) {
                 dx *= 0.707;
                 dz *= 0.707;
             }
 
-            // Mover
             player.position.x += dx;
             player.position.z += dz;
 
-            // Rotar hacia dirección de movimiento
+            // Rotate towards movement
             if (dx !== 0 || dz !== 0) {
                 player.rotation.y = Math.atan2(dx, dz);
             }
 
-            // Limites
+            // Bounds
             player.position.x = Math.max(-48, Math.min(48, player.position.x));
             player.position.z = Math.max(-48, Math.min(48, player.position.z));
 
-            // Stamina
-            if (state.running && (dx !== 0 || dz !== 0)) {
-                state.player.stamina = Math.max(0, state.player.stamina - 0.3);
-                if (state.player.stamina === 0) state.running = false;
-            } else {
-                state.player.stamina = Math.min(100, state.player.stamina + 0.2);
+            // Fall detection (obby)
+            if (player.position.y < -5) {
+                gameOver();
             }
-
-            // Light drain
-            state.player.light = Math.max(0, state.player.light - 0.01);
-
-            updateHUD();
         }
 
         function updateEnemies() {
-            const playerPos = player.position;
+            if (!player) return;
 
             enemies.forEach(enemy => {
-                const dx = playerPos.x - enemy.mesh.position.x;
-                const dz = playerPos.z - enemy.mesh.position.z;
+                const dx = player.position.x - enemy.mesh.position.x;
+                const dz = player.position.z - enemy.mesh.position.z;
                 const dist = Math.sqrt(dx*dx + dz*dz);
 
-                // Chase if close enough
-                if (dist < DIFFICULTY.chaseDistance * (flashlight.visible ? 1.5 : 1)) {
-                    enemy.chaseMode = true;
-                }
-
-                if (enemy.chaseMode) {
+                if (dist < 20) {
                     const angle = Math.atan2(dx, dz);
                     enemy.mesh.position.x += Math.sin(angle) * enemy.speed;
                     enemy.mesh.position.z += Math.cos(angle) * enemy.speed;
                     enemy.mesh.rotation.y = angle;
-                } else {
-                    // Patrol
-                    enemy.mesh.position.x += Math.sin(Date.now() * 0.001 + enemy.speed) * 0.01;
-                    enemy.mesh.position.z += Math.cos(Date.now() * 0.001 + enemy.speed) * 0.01;
                 }
 
-                // Animate (bob up and down)
-                enemy.mesh.children[0].position.y = 0.8 + Math.sin(Date.now() * 0.005) * 0.1;
+                // Animate
+                enemy.mesh.position.y = 0.8 + Math.sin(Date.now() * 0.005) * 0.1;
             });
         }
 
         function checkCollisions() {
-            const playerPos = player.position;
+            if (!player) return;
 
             // Enemies
             enemies.forEach(enemy => {
-                const dx = playerPos.x - enemy.mesh.position.x;
-                const dz = playerPos.z - enemy.mesh.position.z;
+                const dx = player.position.x - enemy.mesh.position.x;
+                const dz = player.position.z - enemy.mesh.position.z;
                 const dist = Math.sqrt(dx*dx + dz*dz);
 
-                if (dist < DIFFICULTY.collisionRadius) {
-                    state.player.hp -= DIFFICULTY.damagePerHit;
-                    if (state.player.hp <= 0) {
-                        gameOver('Te atraparon...');
+                if (dist < 1.5) {
+                    health -= 1;
+                    updateHUD();
+                    if (health <= 0) {
+                        gameOver();
                     }
                 }
             });
 
-            // Exit
-            const exitDx = playerPos.x - exitDoor.position.x;
-            const exitDz = playerPos.z - exitDoor.position.z;
-            const exitDist = Math.sqrt(exitDx*exitDx + exitDz*exitDz);
-
-            if (exitDist < 2) {
-                nextChapter();
-            }
-
             // Collectibles
-            collectibles.forEach(c => {
-                if (c.collected) return;
-
-                const dx = playerPos.x - c.mesh.position.x;
-                const dz = playerPos.z - c.mesh.position.z;
+            for (let i = collectibles.length - 1; i >= 0; i--) {
+                const c = collectibles[i];
+                const dx = player.position.x - c.position.x;
+                const dz = player.position.z - c.position.z;
                 const dist = Math.sqrt(dx*dx + dz*dz);
 
-                if (dist < 1) {
-                    c.collected = true;
-                    scene.remove(c.mesh);
-                    state.player.light = Math.min(100, state.player.light + 20);
+                if (dist < 2) {
+                    scene.remove(c);
+                    collectibles.splice(i, 1);
+
+                    coins += 10;
+                    updateHUD();
+
+                    // Check win
+                    if (collectibles.length === 0 || (state.currentGame?.id === 'forgotten-playroom' && i === collectibles.length)) {
+                        victory();
+                    }
                 }
-            });
+            }
         }
 
         function updateCamera() {
-            // Third person view
-            const targetX = player.position.x;
-            const targetZ = player.position.z + 8;
-            const targetY = 6;
+            if (!player || !camera) return;
 
-            camera.position.x += (targetX - camera.position.x) * 0.1;
-            camera.position.y += (targetY - camera.position.y) * 0.1;
-            camera.position.z += (targetZ - camera.position.z) * 0.1;
-
+            camera.position.x += (player.position.x - camera.position.x) * 0.1;
+            camera.position.z += (player.position.z + 15 - camera.position.z) * 0.1;
             camera.lookAt(player.position.x, 1, player.position.z);
-
-            // Update flashlight
-            if (flashlight) {
-                flashlight.target.position.set(0, 1.5, -5);
-            }
         }
 
         function updateHUD() {
-            document.getElementById('healthFill').style.width = state.player.hp + '%';
-            document.getElementById('staminaFill').style.width = state.player.stamina + '%';
-            document.getElementById('lightFill').style.width = state.player.light + '%';
-
-            // Update vignette based on light
-            const vignetteOpacity = 1 - (state.player.light / 200);
-            document.getElementById('vignette').style.background =
-                `radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,${vignetteOpacity}) 100%)`;
+            document.getElementById('hudHealth').textContent = health;
+            document.getElementById('hudCoins').textContent = coins;
+            document.getElementById('hudLevel').textContent = level;
         }
 
         // ========================================
         // GAME FLOW
         // ========================================
 
-        function startGame() {
-            console.log('▶ Iniciando partida...');
-
-            // Hide all overlays
-            document.getElementById('chapterScreen').classList.remove('active');
-            document.getElementById('gameOver').classList.remove('active');
-            document.getElementById('victory').classList.remove('active');
-
-            // Show game UI
-            document.getElementById('mainMenu').classList.add('hidden');
-            document.getElementById('stats').style.display = 'flex';
-            document.getElementById('levelInfo').style.display = 'block';
-            document.getElementById('crosshair').style.display = 'block';
-
-            // Reset state
-            state.screen = 'playing';
-            state.chapter = 1;
-            state.player = { x: 0, y: 0, hp: 100, stamina: 100, light: 100 };
-
-            // Setup Three.js
-            setupThreeJS();
-            createLevel();
-
-            // Show chapter
-            showChapter();
-
-            // Start game loop
-            gameLoop();
-
-            console.log('✅ Juego iniciado');
-        }
-
-        function restartGame() {
-            document.getElementById('gameOver').classList.remove('active');
-            document.getElementById('victory').classList.remove('active');
-
-            state.screen = 'playing';
-            state.player = { x: 0, y: 0, hp: 100, stamina: 100, light: 100 };
-
-            createLevel();
-            showChapter();
-        }
-
-        function goToMenu() {
-            state.screen = 'menu';
-
-            document.getElementById('mainMenu').classList.remove('hidden');
-            document.getElementById('stats').style.display = 'none';
-            document.getElementById('levelInfo').style.display = 'none';
-            document.getElementById('crosshair').style.display = 'none';
-            document.getElementById('gameOver').classList.remove('active');
-            document.getElementById('victory').classList.remove('active');
-            document.getElementById('chapterScreen').classList.remove('active');
-        }
-
-        function showChapter() {
-            document.getElementById('chapTitle').textContent = 'CAPÍTULO ' + state.chapter;
-            document.getElementById('chapSub').textContent = CHAPTERS[state.chapter - 1] || 'Final';
-            document.getElementById('chapterNum').textContent = state.chapter;
-            document.getElementById('chapterName').textContent = CHAPTERS[state.chapter - 1] || 'Final';
-            document.getElementById('chapterScreen').classList.add('active');
-        }
-
-        function hideChapter() {
-            document.getElementById('chapterScreen').classList.remove('active');
-        }
-
-        function nextChapter() {
-            state.chapter++;
-
-            if (state.chapter > 5) {
-                victory();
-            } else {
-                state.player.hp = Math.min(100, state.player.hp + 25);
-                state.player.light = 100;
-                createLevel();
-                showChapter();
-            }
-        }
-
-        function gameOver(msg) {
-            state.screen = 'gameover';
-            document.getElementById('deathMsg').textContent = msg || 'Te atraparon...';
-            document.getElementById('gameOver').classList.add('active');
+        function gameOver() {
+            gameActive = false;
+            document.getElementById('gameOverScreen').classList.add('active');
         }
 
         function victory() {
-            state.screen = 'victory';
-            document.getElementById('victory').classList.add('active');
+            gameActive = false;
+            state.coins += coins;
+            state.wins++;
+            savePlayerData();
+            loadPlayerData();
+            document.getElementById('winScreen').classList.add('active');
+        }
+
+        function stopGame() {
+            gameActive = false;
+            document.removeEventListener('keydown', onKeyDown);
+            document.removeEventListener('keyup', onKeyUp);
         }
 
         // ========================================
-        // INICIAR
+        // EVENT LISTENERS
+        // ========================================
+
+        function setupEventListeners() {
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderGames(btn.dataset.cat);
+                });
+            });
+
+            // Skin modal
+            document.getElementById('startGameBtn').addEventListener('click', startGame);
+            document.getElementById('cancelSkinBtn').addEventListener('click', () => {
+                document.getElementById('skinModal').classList.remove('active');
+            });
+
+            // Back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                stopGame();
+                backToHub();
+            });
+
+            // Game over / win buttons
+            document.getElementById('retryBtn').addEventListener('click', () => {
+                document.getElementById('gameOverScreen').classList.remove('active');
+                initGame(state.currentGame.id);
+            });
+
+            document.getElementById('backToHubBtn').addEventListener('click', () => {
+                stopGame();
+                backToHub();
+            });
+
+            document.getElementById('playAgainBtn').addEventListener('click', () => {
+                document.getElementById('winScreen').classList.remove('active');
+                initGame(state.currentGame.id);
+            });
+
+            document.getElementById('backToHubBtn2').addEventListener('click', () => {
+                stopGame();
+                backToHub();
+            });
+        }
+
+        // ========================================
+        // INIT
         // ========================================
 
         window.addEventListener('load', init);
